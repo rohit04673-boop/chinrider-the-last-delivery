@@ -1,0 +1,114 @@
+{
+  "version": "2.0",
+  "notes": "All 12 original binary GLB vehicle models exported directly from Blender 4.0.2 (.blend source files included in blender_src/).",
+  "vehicles": {
+    "heroBike": {
+      "enabled": true,
+      "url": "./models/chinrider_bike.glb",
+      "targetLength": 2.15,
+      "rotationOffsetY": 0,
+      "source": "blender_src/chinrider_bike.blend (Blender 4.0.2)",
+      "author": "ChinRider Project",
+      "license": "Original Work (Commercial Safe)"
+    },
+    "hatchback": {
+      "enabled": true,
+      "url": "./models/hatchback.glb",
+      "targetLength": 3.85,
+      "rotationOffsetY": 0,
+      "source": "blender_src/hatchback.blend (Blender 4.0.2)",
+      "author": "ChinRider Project",
+      "license": "Original Work (Commercial Safe)"
+    },
+    "sedan": {
+      "enabled": true,
+      "url": "./models/sedan.glb",
+      "targetLength": 4.65,
+      "rotationOffsetY": 0,
+      "source": "blender_src/sedan.blend (Blender 4.0.2)",
+      "author": "ChinRider Project",
+      "license": "Original Work (Commercial Safe)"
+    },
+    "compactSuv": {
+      "enabled": true,
+      "url": "./models/compact_suv.glb",
+      "targetLength": 4.25,
+      "rotationOffsetY": 0,
+      "source": "blender_src/compact_suv.blend (Blender 4.0.2)",
+      "author": "ChinRider Project",
+      "license": "Original Work (Commercial Safe)"
+    },
+    "suv": {
+      "enabled": true,
+      "url": "./models/suv.glb",
+      "targetLength": 4.85,
+      "rotationOffsetY": 0,
+      "source": "blender_src/suv.blend (Blender 4.0.2)",
+      "author": "ChinRider Project",
+      "license": "Original Work (Commercial Safe)"
+    },
+    "auto": {
+      "enabled": true,
+      "url": "./models/auto_rickshaw.glb",
+      "targetLength": 2.75,
+      "rotationOffsetY": 0,
+      "source": "blender_src/auto_rickshaw.blend (Blender 4.0.2)",
+      "author": "ChinRider Project",
+      "license": "Original Work (Commercial Safe)"
+    },
+    "scooter": {
+      "enabled": true,
+      "url": "./models/scooter.glb",
+      "targetLength": 1.85,
+      "rotationOffsetY": 0,
+      "source": "blender_src/scooter.blend (Blender 4.0.2)",
+      "author": "ChinRider Project",
+      "license": "Original Work (Commercial Safe)"
+    },
+    "deliveryBike": {
+      "enabled": true,
+      "url": "./models/delivery_bike.glb",
+      "targetLength": 1.95,
+      "rotationOffsetY": 0,
+      "source": "blender_src/delivery_bike.blend (Blender 4.0.2)",
+      "author": "ChinRider Project",
+      "license": "Original Work (Commercial Safe)"
+    },
+    "bus": {
+      "enabled": true,
+      "url": "./models/city_bus.glb",
+      "targetLength": 9.4,
+      "rotationOffsetY": 0,
+      "source": "blender_src/city_bus.blend (Blender 4.0.2)",
+      "author": "ChinRider Project",
+      "license": "Original Work (Commercial Safe)"
+    },
+    "emergency": {
+      "enabled": true,
+      "url": "./models/ambulance.glb",
+      "targetLength": 5.0,
+      "rotationOffsetY": 0,
+      "source": "blender_src/ambulance.blend (Blender 4.0.2)",
+      "author": "ChinRider Project",
+      "license": "Original Work (Commercial Safe)"
+    },
+    "van": {
+      "enabled": true,
+      "url": "./models/delivery_van.glb",
+      "targetLength": 4.9,
+      "rotationOffsetY": 0,
+      "source": "blender_src/delivery_van.blend (Blender 4.0.2)",
+      "author": "ChinRider Project",
+      "license": "Original Work (Commercial Safe)"
+    },
+    "truck": {
+      "enabled": true,
+      "url": "./models/commercial_truck.glb",
+      "targetLength": 5.9,
+      "rotationOffsetY": 0,
+      "source": "blender_src/commercial_truck.blend (Blender 4.0.2)",
+      "author": "ChinRider Project",
+      "license": "Original Work (Commercial Safe)"
+    }
+  }
+}

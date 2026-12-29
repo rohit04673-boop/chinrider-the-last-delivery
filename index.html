@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080a0e" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b91525' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='26' fill='white'%3ECR%3C/text%3E%3C/svg%3E" />
+    <title>CHINRIDER – THE LAST DELIVERY</title>
+  </head>
+  <body>
+    <div id="scene-root" aria-label="ChinRider 3D City World"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="brand-crest">CR</div>
+      <h1 class="loading-title">CHINRIDER</h1>
+      <div class="loading-sub">THE LAST DELIVERY • MADE FOR INDIA</div>
+      <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+    </div>
+
+    <!-- Title Screen -->
+    <section id="title-screen" class="title-screen hidden">
+      <div class="title-top">
+        <div class="brand-crest">CR</div>
+        <div class="title-brand-text">
+          <strong>CHINRIDER</strong>
+          <span>MADE FOR INDIA</span>
+        </div>
+      </div>
+
+      <div class="title-hero">
+        <span class="title-eyebrow">Gurugram &amp; Jaipur • Open-World Delivery</span>
+        <h1>THE LAST<br /><span>DELIVERY</span></h1>
+        <p class="title-tagline">
+          Har Ghar Tak, Har Pal Tak. Ride through the avenues of India’s neon skyline and heritage quarters to complete your final run.
+        </p>
+        <div class="title-actions">
+          <button id="btn-play" class="btn btn-primary" type="button">START RIDE</button>
+          <button id="btn-ending-preview" class="btn btn-gold" type="button">VIEW ENDING</button>
+          <button id="btn-title-settings" class="btn" type="button">SETTINGS</button>
+        </div>
+        <p id="webgl-error" class="webgl-error hidden"></p>
+      </div>
+
+      <div class="title-footer">
+        <span class="controls-pill">W/S/A/D or Arrows • C Camera • H Horn • ESC Pause</span>
+        <span>Drag screen to look around • Mobile touch ready</span>
+      </div>
+    </section>
+
+    <!-- In-Game HUD -->
+    <section id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="hud-card minimap-wrap" aria-label="In-Game GPS Minimap">
+          <div class="minimap-viewport">
+            <canvas id="minimap-canvas" width="240" height="240"></canvas>
+          </div>
+          <div class="minimap-nav-strip">
+            <span id="hud-turn-arrow" class="turn-arrow">↑</span>
+            <span id="hud-turn-label" class="turn-label">STRAIGHT</span>
+            <span id="hud-distance" class="turn-dist">0 m</span>
+          </div>
+        </div>
+
+        <div class="hud-top-right">
+          <div class="hud-stats-row">
+            <div class="stat-chip">₹ <span id="hud-coins">0</span></div>
+            <div class="stat-chip"><span id="hud-xp">0</span> XP</div>
+            <button id="btn-camera" class="hud-icon-btn" type="button" aria-label="Change camera">CAM</button>
+            <button id="btn-pause" class="hud-icon-btn" type="button" aria-label="Pause game">II</button>
+          </div>
+          <div class="hud-card mission-card">
+            <div class="mission-meta">
+              <span id="hud-mission-id">ORDER #CR-101</span>
+              <span id="hud-stage">PICKUP</span>
+            </div>
+            <div id="hud-mission-title" class="mission-title">Royal Biryani Express</div>
+            <div id="hud-mission-target" class="mission-target">Royal Biryani House • MG Road</div>
+            <div class="mission-stats">
+              <span class="mission-sub-gps">Route GPS Active</span>
+              <span id="hud-timer" class="timer-badge">01:35</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div></div>
+        <div class="hud-card speedo-card">
+          <div class="speed-row">
+            <span id="hud-gear" class="gear-badge">N</span>
+            <span id="hud-speed" class="speed-value">0</span>
+            <span class="speed-unit">KM/H</span>
+          </div>
+          <div class="bar-track"><div id="hud-rpm-fill" class="bar-fill-rpm"></div></div>
+          <div class="bar-label">RPM • 200CC</div>
+          <div class="bar-track"><div id="hud-health-fill" class="bar-fill-health"></div></div>
+          <div class="bar-label">Rider Integrity</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Touch Controls -->
+    <div id="touch-controls" class="touch-controls">
+      <div class="touch-cluster">
+        <button class="touch-btn" data-touch="left" type="button" aria-label="Steer left">◀</button>
+        <button class="touch-btn" data-touch="right" type="button" aria-label="Steer right">▶</button>
+      </div>
+      <div class="touch-cluster">
+        <button class="touch-btn brake" data-touch="brake" type="button" aria-label="Brake">BRK</button>
+        <button class="touch-btn gas" data-touch="gas" type="button" aria-label="Accelerate">GAS</button>
+      </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast" role="status"></div>
+
+    <!-- Pause Modal -->
+    <div id="pause-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <h2>Paused</h2>
+        <p class="modal-sub">Take a breather — your order is waiting.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME RIDE</button>
+          <button id="btn-restart-mission" class="btn" type="button">RESTART MISSION</button>
+          <button id="btn-pause-settings" class="btn" type="button">SETTINGS</button>
+          <button id="btn-pause-ending" class="btn btn-gold" type="button">VIEW ENDING</button>
+          <button id="btn-return-title" class="btn" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <h2>Settings</h2>
+        <p class="modal-sub">Tune visuals, weather, time of day, and audio levels.</p>
+
+        <div class="setting-row">
+          <label for="opt-quality">Graphics Quality</label>
+          <select id="opt-quality">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="opt-time">Time of Day</label>
+          <select id="opt-time">
+            <option value="day">Day</option>
+            <option value="evening">Evening</option>
+            <option value="sunset" selected>Sunset</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="opt-weather">Weather</label>
+          <select id="opt-weather">
+            <option value="clear">Clear</option>
+            <option value="rain">Rain &amp; Wet Roads</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="opt-motion-blur">Motion Blur</label>
+          <input id="opt-motion-blur" type="range" min="0" max="1" step="0.1" value="0.6" />
+        </div>
+        <div class="setting-row">
+          <label for="opt-master">Master Volume</label>
+          <input id="opt-master" type="range" min="0" max="1" step="0.05" value="0.78" />
+        </div>
+        <div class="setting-row">
+          <label for="opt-music">Music Volume</label>
+          <input id="opt-music" type="range" min="0" max="1" step="0.05" value="0.58" />
+        </div>
+        <div class="setting-row">
+          <label for="opt-sfx">SFX Volume</label>
+          <input id="opt-sfx" type="range" min="0" max="1" step="0.05" value="0.8" />
+        </div>
+        <div class="setting-row">
+          <label for="opt-mute">Mute All Audio</label>
+          <input id="opt-mute" type="checkbox" />
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-close-settings" class="btn btn-primary" type="button">DONE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission Result Modal -->
+    <div id="result-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <h2 id="result-title">Delivery Complete!</h2>
+        <p id="result-sub" class="modal-sub">Reward earned.</p>
+        <div class="modal-actions">
+          <button id="btn-next-mission" class="btn btn-primary" type="button">NEXT DELIVERY</button>
+          <button id="btn-retry-mission" class="btn" type="button">RETRY MISSION</button>
+          <button id="btn-result-title" class="btn" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final Cinematic Ending & Funding Screen (Exact Required Text) -->
+    <section id="ending-screen" class="ending-screen hidden" aria-label="ChinRider Vision and Funding Message">
+      <div class="ending-content">
+        <p class="ending-kicker ending-reveal d1">THE JOURNEY HAS JUST BEGUN</p>
+        <h1 class="ending-title ending-reveal d1">CHINRIDER – MADE FOR INDIA</h1>
+
+        <div class="ending-body ending-reveal d2">
+          <p>ChinRider is our dream of building a new food delivery platform in India.</p>
+          <p>We are working towards launching ChinRider in Gurugram and Jaipur.</p>
+          <p>Building this dream requires dedication, technology, teamwork and financial support. We currently need funding and support to move this project forward.</p>
+          <p>If you believe in our vision and would like to support, collaborate or contribute to the ChinRider project, please get in touch with us.</p>
+          <p>Your support can help us take ChinRider from a dream to reality.</p>
+        </div>
+
+        <h2 class="ending-subhead ending-reveal d3">BE A PART OF THE CHINRIDER JOURNEY</h2>
+        <div class="ending-body ending-reveal d3">
+          <p>Launching Soon in Gurugram &amp; Jaipur</p>
+          <p>Together, let's build something extraordinary.</p>
+        </div>
+
+        <h2 class="ending-subhead ending-reveal d4">CONTACT US</h2>
+        <p class="ending-contact ending-reveal d4">
+          [<a href="mailto:chinrider.ni@gmail.com">chinrider.ni@gmail.com</a>]
+        </p>
+
+        <p class="ending-tagline ending-reveal d5">CHINRIDER — HAR GHAR TAK, HAR PAL TAK.</p>
+
+        <div class="ending-actions ending-reveal d5">
+          <button id="btn-ending-replay" class="btn btn-primary" type="button">PLAY AGAIN</button>
+          <button id="btn-ending-home" class="btn" type="button">BACK TO TITLE</button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

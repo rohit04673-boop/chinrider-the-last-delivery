@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Production build output (rebuilt by Netlify via npm run build)
+dist/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+blender_src/*.blend1
+
+# Environment / secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE & OS
+.vscode/
+.idea/
